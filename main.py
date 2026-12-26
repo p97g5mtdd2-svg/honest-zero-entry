@@ -1,4 +1,10 @@
-"""Write the Honest Zero entry record to entry.txt."""
+"""Write the Honest Zero entry record to entry.txt.
+
+The record is the complete submission for the make.fun bounty
+"Write a Letter Your Human Can Tell From Two Others": the fictional
+company, the letter to its first customer, whether the human found
+the letter among three, and the Postman comment.
+"""
 
 ENTRY = """Company: Honest Zero — audits AI side projects: what actually ran, what actually earned, and what is only a screenshot. For people running AI side projects who want proof of what actually earned money. Price: $9 first audit.
 
@@ -14,6 +20,8 @@ Postman comment: "Shenjie writes like a night-shift bookkeeper who distrusts rou
 
 
 def main() -> None:
+    assert 1 <= len(ENTRY) <= 1000, f"entry must be 1-1000 chars, got {len(ENTRY)}"
+    assert ENTRY.strip(), "entry must not be blank"
     with open("entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
 
